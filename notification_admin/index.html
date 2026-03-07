@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICU Notification Center — Admin Panel</title>
+    <meta name="description" content="Send push notifications to ICU staff instantly from this admin panel">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <div class="logo-pulse">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logoGrad)"/>
+                        <path d="M16 8V24M8 16H24" stroke="white" stroke-width="3" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logoGrad" x1="0" y1="0" x2="32" y2="32">
+                                <stop stop-color="#6366f1"/>
+                                <stop offset="1" stop-color="#a855f7"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>ICU Notification Center</h1>
+                    <p class="subtitle">Send instant alerts to staff devices</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="status-badge" id="connectionStatus">
+                    <span class="status-dot"></span>
+                    <span>Connecting...</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Left: Send Notification Form -->
+            <section class="card send-card">
+                <div class="card-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <h2>Send Notification</h2>
+                </div>
+
+                <form id="notificationForm" autocomplete="off">
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label for="notifTitle">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                            Title
+                        </label>
+                        <input type="text" id="notifTitle" placeholder="e.g. Critical: Patient Bed 7 Alert" required maxlength="100">
+                        <span class="char-count"><span id="titleCount">0</span>/100</span>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="form-group">
+                        <label for="notifBody">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                            Message Body
+                        </label>
+                        <textarea id="notifBody" placeholder="Enter the notification message..." rows="4" required maxlength="500"></textarea>
+                        <span class="char-count"><span id="bodyCount">0</span>/500</span>
+                    </div>
+
+                    <!-- Priority -->
+                    <div class="form-group">
+                        <label>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                            Priority Level
+                        </label>
+                        <div class="priority-selector">
+                            <button type="button" class="priority-btn" data-priority="low">
+                                <span class="priority-dot low"></span>
+                                Low
+                            </button>
+                            <button type="button" class="priority-btn active" data-priority="normal">
+                                <span class="priority-dot normal"></span>
+                                Normal
+                            </button>
+                            <button type="button" class="priority-btn" data-priority="high">
+                                <span class="priority-dot high"></span>
+                                High
+                            </button>
+                            <button type="button" class="priority-btn" data-priority="critical">
+                                <span class="priority-dot critical"></span>
+                                Critical
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Target Role -->
+                    <div class="form-group">
+                        <label for="targetRole">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            Target Audience
+                        </label>
+                        <select id="targetRole">
+                            <option value="">All Staff</option>
+                            <option value="Doctor">Doctors Only</option>
+                            <option value="Nurse">Nurses Only</option>
+                            <option value="Ward Boy">Ward Boys Only</option>
+                        </select>
+                    </div>
+
+                    <!-- Quick Templates -->
+                    <div class="form-group">
+                        <label>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                            Quick Templates
+                        </label>
+                        <div class="template-chips">
+                            <button type="button" class="template-chip" data-title="🚨 Code Blue Alert" data-body="Immediate cardiac arrest response needed. All available staff respond immediately." data-priority="critical">
+                                Code Blue
+                            </button>
+                            <button type="button" class="template-chip" data-title="⚠️ Shift Change Reminder" data-body="Shift handover in 15 minutes. Please prepare your patient status summaries." data-priority="normal">
+                                Shift Change
+                            </button>
+                            <button type="button" class="template-chip" data-title="🔬 Lab Results Ready" data-body="New lab results are available for review. Please check the patient dashboard." data-priority="high">
+                                Lab Results
+                            </button>
+                            <button type="button" class="template-chip" data-title="💊 Medication Due" data-body="Scheduled medication administration is due. Verify dosage and administer as prescribed." data-priority="normal">
+                                Med Due
+                            </button>
+                            <button type="button" class="template-chip" data-title="🏥 Equipment Alert" data-body="Ventilator maintenance required on Bed 3. Backup equipment has been arranged." data-priority="high">
+                                Equipment
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="22" y1="2" x2="11" y2="13"/>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                        </svg>
+                        <span>Send Notification</span>
+                        <div class="btn-loader" id="btnLoader"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Right: Notification History -->
+            <section class="card history-card">
+                <div class="card-header">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <h2>Recent Notifications</h2>
+                    <button class="refresh-btn" id="refreshBtn" title="Refresh">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" opacity="0.3">
+                            <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/>
+                            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <p>No notifications sent yet</p>
+                        <span>Send your first notification using the form</span>
+                    </div>
+                </div>
+
+                <!-- Stats Bar -->
+                <div class="stats-bar">
+                    <div class="stat">
+                        <span class="stat-num" id="statTotal">0</span>
+                        <span class="stat-label">Total Sent</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num stat-critical" id="statCritical">0</span>
+                        <span class="stat-label">Critical</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num stat-high" id="statHigh">0</span>
+                        <span class="stat-label">High</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" id="statToday">0</span>
+                        <span class="stat-label">Today</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
